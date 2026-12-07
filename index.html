@@ -148,9 +148,12 @@ $('go').addEventListener('click', async () => {
   try {
     const mindar = new MindARThree({ container: $('ar'), imageTargetSrc: './quadro.mind', uiLoading: 'no', uiScanning: 'no', uiError: 'no', filterMinCF: .0001, filterBeta: .001 });
     const { renderer, scene, camera } = mindar;
-    const anchor = mindar.addAnchor(0); anchor.group.add(plane);
-    anchor.onTargetFound = () => { playing = !done; $('aim').style.display = 'none'; };
-    anchor.onTargetLost = () => { playing = false; $('aim').style.display = 'block'; if (!done) setCaption('Procurando o quadro…', 'enquadre o quadro inteiro'); };
+    // dois alvos no mesmo arquivo: o quadro 60×90 (0) e o 40×60 (1, com o QR proporcionalmente maior)
+    [0, 1].forEach(k => {
+      const anchor = mindar.addAnchor(k); anchor.group.add(k ? plane.clone() : plane);
+      anchor.onTargetFound = () => { playing = !done; $('aim').style.display = 'none'; };
+      anchor.onTargetLost = () => { playing = false; $('aim').style.display = 'block'; if (!done) setCaption('Procurando o quadro…', 'enquadre o quadro inteiro'); };
+    });
     await mindar.start();
     $('intro').remove(); $('hud').style.display = 'flex'; $('aim').style.display = 'block';
     last = performance.now();
