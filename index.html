@@ -52,6 +52,10 @@ import { MindARThree } from './lib/mindar/mindar-image-three.prod.js';
 // ================= a animação, desenhada num canvas nas medidas do quadro (cm) =================
 const PHI = (1 + Math.sqrt(5)) / 2, K = 20;                 // 20 px por cm
 const cv = document.createElement('canvas'); cv.width = 89 * K; cv.height = 55 * K;
+// quadro 50×70: mesma arte refeita numa tela 89 × 63,57 (linha 5,3 cm mais abaixo e Φ com 24,27 de altura)
+const cv2 = document.createElement('canvas'); cv2.width = 89 * K; cv2.height = Math.round(63.571 * K);
+const CFG = [{ c: cv, oy: 0, ph: 21 }, { c: cv2, oy: 5.2985, ph: 24.273 }];
+const V50 = /50/.test(location.search), MY = V50 ? CFG[1] : CFG[0];   // o QR do quadro 50×70 abre o site com ?50
 const g = cv.getContext('2d');
 const PHI_PATH = new Path2D('M-498 0L-497.7 -19L-496.6 -38.8L-494.7 -57.1L-492 -74.6L-488.4 -91.5L-484 -107.8L-478.8 -123.5L-471.4 -141.8L-464.4 -156.6L-456.7 -170.9L-448.1 -184.8L-436.8 -200.8L-426.5 -213.7L-415.5 -226.1L-403.7 -238.1L-388.6 -251.8L-375.3 -262.7L-358.4 -275.1L-340.5 -286.7L-324.8 -295.9L-305.2 -306.2L-288.1 -314.1L-270.4 -321.6L-252.1 -328.4L-229.3 -335.9L-209.7 -341.5L-189.4 -346.5L-168.5 -350.9L-142.6 -355.4L-120.3 -358.5L-97.1 -361L-71.7 -363L-72.9 -374.4L-75.2 -386L-77.9 -395.7L-81.7 -405.7L-86.7 -415.8L-91.4 -423.2L-96.9 -430.4L-103.2 -437.3L-113.3 -446L-122 -451.9L-135.5 -459L-147 -463.5L-155.4 -466L-164.4 -468.3L-179.1 -470.8L-195.2 -472.4L-212.8 -473L-212.8 -500L212.8 -500L212.8 -473L195.2 -472.4L179.1 -470.8L164.4 -468.3L155.4 -466L147 -463.5L135.5 -459L122 -451.9L113.3 -446L103.2 -437.3L96.9 -430.4L91.4 -423.2L86.7 -415.8L81.7 -405.7L77.9 -395.7L75.2 -386L72.9 -374.4L71.7 -363L97.1 -361L120.3 -358.5L142.6 -355.4L168.5 -350.9L189.4 -346.5L209.7 -341.5L229.3 -335.9L252.1 -328.4L270.4 -321.6L288.1 -314.1L305.2 -306.2L324.8 -295.9L340.5 -286.7L358.4 -275.1L375.3 -262.7L388.6 -251.8L403.7 -238.1L415.5 -226.1L426.5 -213.7L436.8 -200.8L448.1 -184.8L456.7 -170.9L464.4 -156.6L471.4 -141.8L478.8 -123.5L484 -107.8L488.4 -91.5L492 -74.6L494.7 -57.1L496.6 -38.8L497.7 -19L498 0L497.7 19L496.6 38.8L494.7 57.1L492 74.6L488.4 91.5L484 107.8L478.8 123.5L471.4 141.8L464.4 156.6L456.7 170.9L448.1 184.8L436.8 200.8L426.5 213.7L415.5 226.1L403.7 238.1L388.6 251.8L375.3 262.7L358.4 275.1L340.5 286.7L324.8 295.9L305.2 306.2L288.1 314.1L270.4 321.6L252.1 328.4L229.3 335.9L209.7 341.5L189.4 346.5L168.5 350.9L142.6 355.4L120.3 358.5L97.1 361L71.7 363L72.9 374.4L75.2 386L77.9 395.7L81.7 405.7L86.7 415.8L91.4 423.2L96.9 430.4L103.2 437.3L113.3 446L122 451.9L135.5 459L147 463.5L155.4 466L164.4 468.3L179.1 470.8L195.2 472.4L212.8 473L212.8 500L-212.8 500L-212.8 473L-195.2 472.4L-179.1 470.8L-164.4 468.3L-155.4 466L-147 463.5L-135.5 459L-122 451.9L-113.3 446L-103.2 437.3L-96.9 430.4L-91.4 423.2L-86.7 415.8L-81.7 405.7L-77.9 395.7L-75.2 386L-72.9 374.4L-71.7 363L-97.1 361L-120.3 358.5L-142.6 355.4L-168.5 350.9L-189.4 346.5L-209.7 341.5L-229.3 335.9L-252.1 328.4L-270.4 321.6L-288.1 314.1L-305.2 306.2L-324.8 295.9L-340.5 286.7L-358.4 275.1L-375.3 262.7L-388.6 251.8L-403.7 238.1L-415.5 226.1L-426.5 213.7L-436.8 200.8L-448.1 184.8L-456.7 170.9L-464.4 156.6L-471.4 141.8L-478.8 123.5L-484 107.8L-488.4 91.5L-492 74.6L-494.7 57.1L-496.6 38.8L-497.7 19ZM-340 0L-339.4 42.3L-337.1 75.1L-335.2 91.2L-332.8 106.4L-329.9 120.8L-326.5 134.5L-322.6 147.6L-318.3 160.1L-313.4 172.1L-306.9 185.9L-301 196.8L-294.7 207.3L-287.8 217.3L-279 228.7L-271.1 237.7L-261 247.9L-250.2 257.5L-240.7 265L-228.7 273.4L-218.2 279.9L-204.9 287.1L-193.3 292.7L-178.7 298.7L-165.9 303.2L-149.9 308L-135.9 311.5L-121.2 314.6L-105.7 317.1L-89.3 319.2L-71.5 320.9L-71.5 -320.9L-89.3 -319.2L-105.7 -317.1L-121.2 -314.6L-135.9 -311.5L-149.9 -308L-165.9 -303.2L-178.7 -298.7L-193.3 -292.7L-204.9 -287.1L-218.2 -279.9L-228.7 -273.4L-240.7 -265L-250.2 -257.5L-261 -247.9L-271.1 -237.7L-279 -228.7L-287.8 -217.3L-294.7 -207.3L-301 -196.8L-306.9 -185.9L-313.4 -172.1L-318.3 -160.1L-322.6 -147.6L-326.5 -134.5L-329.9 -120.8L-332.8 -106.4L-335.2 -91.2L-337.1 -75.1L-339.4 -42.3ZM71.5 -320.9L71.5 320.9L89.3 319.2L105.7 317.1L121.2 314.6L135.9 311.5L149.9 308L165.9 303.2L178.7 298.7L193.3 292.7L204.9 287.1L218.2 279.9L228.7 273.4L240.7 265L250.2 257.5L261 247.9L271.1 237.7L279 228.7L287.8 217.3L294.7 207.3L301 196.8L306.9 185.9L313.4 172.1L318.3 160.1L322.6 147.6L326.5 134.5L329.9 120.8L332.8 106.4L335.2 91.2L337.1 75.1L339.4 42.3L340 0L339.4 -42.3L337.1 -75.1L335.2 -91.2L332.8 -106.4L329.9 -120.8L326.5 -134.5L322.6 -147.6L318.3 -160.1L313.4 -172.1L306.9 -185.9L301 -196.8L294.7 -207.3L287.8 -217.3L279 -228.7L271.1 -237.7L261 -247.9L250.2 -257.5L240.7 -265L228.7 -273.4L218.2 -279.9L204.9 -287.1L193.3 -292.7L178.7 -298.7L165.9 -303.2L149.9 -308L135.9 -311.5L121.2 -314.6L105.7 -317.1L89.3 -319.2Z');                    // Φ: altura 1000, centrado em (0, 0)
 const fmt = (v, d = 3) => v.toFixed(d).replace('.', ',');
@@ -96,8 +100,9 @@ function captionAt(t) {
   if (u < T_PHI) return ['E no corte áureo, o Φ.', '(a + b) : a = a : b = φ'];
   return ['O quadro.', 'aponte de novo para rever'];
 }
-function draw(t) {
-  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(K, 0, 0, K, 0, 0);
+function draw(t, cfg = CFG[0]) {
+  const g = cfg.c.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cfg.c.width, cfg.c.height); g.setTransform(K, 0, 0, K, 0, K * cfg.oy);
   g.lineCap = 'round'; g.lineJoin = 'round';
   const fadeGrid = t < T_GRID + T_CUTS ? 1 : 1 - clamp((t - T_GRID - T_CUTS - 1.2 - T_PHI) / T_OUT);
   // quadrados e espiral
@@ -127,7 +132,7 @@ function draw(t) {
   const w = t - T_GRID - T_CUTS - 1.2;
   if (w > 0) {
     const p = ease(clamp(w / T_PHI)), out = clamp((w - T_PHI) / T_OUT);
-    g.save(); g.translate(89 / PHI, 23.5 - 6 * (1 - p)); g.scale(.021, .021);
+    g.save(); g.translate(89 / PHI, 34 - cfg.ph / 2 - 6 * (1 - p)); g.scale(cfg.ph / 1000, cfg.ph / 1000);
     g.globalAlpha = p * (1 - out); g.fillStyle = 'rgba(26,26,26,.88)'; g.fill(PHI_PATH);
     g.restore();
   }
@@ -140,27 +145,28 @@ const txt = $('txt'), sub = $('sub'), again = $('again');
 let t = 0, playing = false, last = 0, done = false;
 const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
 const plane = new THREE.Mesh(new THREE.PlaneGeometry(1, 55 / 89), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+const tex2 = new THREE.CanvasTexture(cv2); tex2.colorSpace = THREE.SRGBColorSpace;
+const plane2 = new THREE.Mesh(new THREE.PlaneGeometry(1, 63.571 / 89), new THREE.MeshBasicMaterial({ map: tex2, transparent: true, depthWrite: false }));
 
 function setCaption(a, b) { if (txt.textContent !== a) txt.textContent = a; if (sub.textContent !== b) sub.textContent = b; }
 
 $('go').addEventListener('click', async () => {
   $('go').disabled = true; $('go').textContent = 'Abrindo…';
   try {
-    const mindar = new MindARThree({ container: $('ar'), imageTargetSrc: './quadro.mind', uiLoading: 'no', uiScanning: 'no', uiError: 'no', filterMinCF: .0001, filterBeta: .001 });
+    const mindar = new MindARThree({ container: $('ar'), imageTargetSrc: V50 ? './quadro-50x70.mind' : './quadro.mind', uiLoading: 'no', uiScanning: 'no', uiError: 'no', filterMinCF: .0001, filterBeta: .001 });
     const { renderer, scene, camera } = mindar;
-    // dois alvos no mesmo arquivo: o quadro 60×90 (0) e o 40×60 (1, com o QR proporcionalmente maior)
-    [0, 1].forEach(k => {
-      const anchor = mindar.addAnchor(k); anchor.group.add(k ? plane.clone() : plane);
+    { const k = 0;
+      const anchor = mindar.addAnchor(k); anchor.group.add(V50 ? plane2 : plane);
       anchor.onTargetFound = () => { playing = !done; $('aim').style.display = 'none'; };
       anchor.onTargetLost = () => { playing = false; $('aim').style.display = 'block'; if (!done) setCaption('Procurando o quadro…', 'enquadre o quadro inteiro'); };
-    });
+    }
     await mindar.start();
     $('intro').remove(); $('hud').style.display = 'flex'; $('aim').style.display = 'block';
     last = performance.now();
     renderer.setAnimationLoop(now => {
       const dt = Math.min(.1, (now - last) / 1000); last = now;
       if (playing) { t += dt; if (t >= TOTAL) { t = TOTAL; done = true; playing = false; again.style.display = 'inline-block'; } setCaption(...captionAt(t)); }
-      draw(t); tex.needsUpdate = true; renderer.render(scene, camera);
+      draw(t, MY); (V50 ? tex2 : tex).needsUpdate = true; renderer.render(scene, camera);
     });
   } catch (e) {
     $('go').disabled = false; $('go').textContent = 'Tentar de novo';
